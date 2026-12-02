@@ -57,6 +57,3 @@ erDiagram
   - `UNIQUE (car_id, reported_by)` on `reports` stops duplicate reports by the same user.
 - **Referential integrity**: all foreign keys use `ON DELETE CASCADE`, so deleting a seller or a car removes dependent rows cleanly.
 
-## Extra columns beyond the assignment sheet
-
-`users.role` already existed. I added `cars.description`, `cars.image`, `cars.created_at` and `enquiries.status` so the marketplace is usable (photos, handled/new enquiries). They do not break 3NF.
