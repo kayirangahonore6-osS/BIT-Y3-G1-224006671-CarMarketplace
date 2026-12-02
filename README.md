@@ -17,8 +17,6 @@ Built with vanilla PHP 8.1+ (MVC), MySQL (PDO + prepared statements), HTML5/CSS3
 | Users (full CRUD) | Admin lists, edits roles and deletes users. |
 | Live search (Fetch/JSON API) | `GET index.php?page=api&action=search&q=&make=&min_price=&max_price=&year_from=&p=` returns JSON; the browse page updates as you type. Works without JavaScript too. |
 
-The seed data includes 28 sample listings, with bundled illustrative car photos. Some photos are reused across listings and are examples only; replace them with accurate vehicle photos before using the marketplace for real listings.
-
 Header photo attribution: “2020 BMW 4” by 多多123, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2020_BMW_4.jpg), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The photo is displayed cropped in the header.
 
 ## Architecture (MVC)
@@ -92,8 +90,4 @@ Routing: `index.php?page=<controller>&action=<method>`, e.g. `?page=cars&action=
 
 ## Test evidence
 
-See [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) (14 test cases: happy and failure paths). Fill the **Actual result / Pass** columns while you run them and attach screenshots in `docs/screenshots/`.
-
-## Demo video checklist (2–3 min)
-
-1. Browse + live search, open a car. 2. Send an enquiry (show a validation error first). 3. Log in as seller: add, edit, mark sold. 4. Inbox: mark handled. 5. Log in as buyer: report a listing. 6. Log in as admin: review the report, hide the car, manage users.
+See [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) for the 14 test cases and their recorded local results.
