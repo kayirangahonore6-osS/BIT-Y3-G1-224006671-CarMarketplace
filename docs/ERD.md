@@ -26,6 +26,7 @@ erDiagram
         enum status
         text description
         varchar image
+        timestamp created_at
     }
     enquiries {
         int enquiry_id PK

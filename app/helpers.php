@@ -35,9 +35,10 @@ function csrf_token(): string
 function csrf_field(): string { return '<input type="hidden" name="csrf" value="' . e(csrf_token()) . '">'; }
 function verify_csrf(): void
 {
+    $expected = $_SESSION['csrf'] ?? '';
     $sent = $_POST['csrf'] ?? '';
-    if (!is_string($sent) || !hash_equals($_SESSION['csrf'] ?? '', $sent)) {
-        http_response_code(419);
+    if (!is_string($expected) || $expected === '' || !is_string($sent) || $sent === '' || !hash_equals($expected, $sent)) {
+        http_response_code(403);
         exit('Security check failed (invalid CSRF token). Go back, reload the page and try again.');
     }
 }

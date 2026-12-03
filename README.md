@@ -85,11 +85,12 @@ Routing: `index.php?page=<controller>&action=<method>`, e.g. `?page=cars&action=
 - **CSRF:** a random per-session token is in every POST form and checked with `hash_equals()`. State changes are POST-only.
 - **Passwords and sessions:** `password_hash()` / `password_verify()`, `session_regenerate_id()` on login, HttpOnly + SameSite cookies, login lock for 60 s after 5 failures.
 - **Authorisation:** role checks on every action; sellers can only touch their own cars/enquiries (checked server-side, not just hidden in the UI).
-- ## Demo video
-
-[Watch the car marketplace demo](KigaliCars_Online_Car_Marketplace_Demo.mp4)
 - **Validation:** all fields validated on the server (and on the client for convenience).
 - **Uploads:** size limit (2 MB), real MIME check with `finfo`, random filenames, scripts disabled in `uploads/`.
+
+## Demo video
+
+[Watch the car marketplace demo](KigaliCars_Online_Car_Marketplace_Demo.mp4)
 
 ## Test evidence
 
