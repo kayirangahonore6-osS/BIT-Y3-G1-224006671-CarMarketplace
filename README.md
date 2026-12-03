@@ -94,4 +94,4 @@ Routing: `index.php?page=<controller>&action=<method>`, e.g. `?page=cars&action=
 
 ## Test evidence
 
-See [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) for the 14 test cases and their recorded local results.
+See [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) for the 18 test cases and their recorded local results, including CRUD lifecycle checks for all four entities.

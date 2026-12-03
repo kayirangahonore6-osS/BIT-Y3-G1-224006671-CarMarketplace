@@ -1,6 +1,6 @@
 # Test Plan: KigaliCars (Reg. 224006671)
 
-Environment: Local XAMPP (Apache, PHP 8.4.28, MySQL), seeded database. Executed 2026-12-02; test-only account, listing, report, and enquiry data were cleaned up afterward.
+Environment: Local XAMPP (Apache, PHP 8.4.28, MySQL), seeded database. Cases 1–14 executed 2026-12-02; CRUD lifecycle cases 15–18 executed 2026-12-03. All test-only users, listings, reports, and enquiries were cleaned up afterward.
 
 | # | Type | Feature | Steps | Expected result | Actual / Pass |
 |---|---|---|---|---|---|
@@ -18,3 +18,7 @@ Environment: Local XAMPP (Apache, PHP 8.4.28, MySQL), seeded database. Executed 
 | 12 | Failure | CSRF | Submit any POST form after removing the `csrf` hidden field in dev tools | 403 "Security check failed" and nothing changes | PASS — re-tested 2026-12-03 with a CSRF-enabled session; the tokenless POST returned HTTP 403 and the action was not performed. |
 | 13 | Happy | Report + moderation | As `aline` report a car; as `admin` open Review reports and choose Review + hide car | Report marked reviewed; car no longer visible on Browse | PASS — report changed to reviewed; the hidden test car no longer appeared in Browse search. |
 | 14 | Happy | Delete (CRUD) | As seller delete a listing | Confirmation dialog, listing and its enquiries removed | PASS — confirmation appeared, listing was deleted, and the associated test enquiry/report were removed. |
+| 15 | Happy | User CRUD lifecycle | Register a temporary buyer; find them in the admin user list; update their details and role; delete the account | User can be created, read, updated, and deleted | PASS — registered user appeared in the admin list, updated details and seller role were displayed, then deletion removed the user from the list. |
+| 16 | Happy | Car CRUD lifecycle | As seller create a listing; open its detail page; update model and details; delete it from My Listings | Listing can be created, read, updated, and deleted | PASS — temporary listing appeared on its detail page, updated details appeared after editing, and deletion removed it from My Listings. |
+| 17 | Happy | Enquiry CRUD lifecycle | Submit an enquiry while logged out; find it in the seller inbox; edit buyer details/message; delete it | Enquiry can be created, read, updated, and deleted | PASS — enquiry appeared in the seller inbox, updated details were shown, and deletion removed it from the inbox. |
+| 18 | Happy | Report CRUD lifecycle | As `aline`, report an available listing; find it in My Reports; edit its reason; withdraw it | Report can be created, read, updated, and deleted | PASS — report appeared in My Reports, the edited reason was shown, and withdrawal removed it from the list. |
