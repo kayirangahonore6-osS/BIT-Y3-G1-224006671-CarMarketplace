@@ -59,9 +59,9 @@ Routing: `index.php?page=<controller>&action=<method>`, e.g. `?page=cars&action=
 | Role | Username | Password |
 |---|---|---|
 | Admin | `admin` | `Admin@123` |
-| Seller | `kigali_motors` | `Seller@123` |
-| Seller | `honore` | `Seller@123` |
 | Buyer | `aline` | `Buyer@123` |
+
+To use a seller account, register through the app and choose your own credentials.
 
 ## Routes
 
@@ -84,6 +84,7 @@ Routing: `index.php?page=<controller>&action=<method>`, e.g. `?page=cars&action=
 - **XSS:** all output passes through `e()` (`htmlspecialchars` with `ENT_QUOTES`); the JS renders API data with `textContent`; Content-Security-Policy header blocks inline scripts.
 - **CSRF:** a random per-session token is in every POST form and checked with `hash_equals()`. State changes are POST-only.
 - **Passwords and sessions:** `password_hash()` / `password_verify()`, `session_regenerate_id()` on login, HttpOnly + SameSite cookies, login lock for 60 s after 5 failures.
+- **Login autofill:** the login form requests that browsers do not autofill saved credentials. Browsers and password managers may ignore this; remove any saved marketplace credentials in the browser's password manager, and change all demo account passwords before using seeded accounts in a shared or public deployment.
 - **Authorisation:** role checks on every action; sellers can only touch their own cars/enquiries (checked server-side, not just hidden in the UI).
 - **Validation:** all fields validated on the server (and on the client for convenience).
 - **Uploads:** size limit (2 MB), real MIME check with `finfo`, random filenames, scripts disabled in `uploads/`.

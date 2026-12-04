@@ -1,5 +1,5 @@
 USE car_marketplace;
--- Demo passwords: admin = Admin@123 | sellers = Seller@123 | buyer = Buyer@123
+-- Seeded demo accounts are for local testing; change their passwords before deployment.
 INSERT INTO users (username, email, password_hash, role) VALUES
 ('admin',   'admin@carmarket.rw',   '$2y$10$EXJxMYnYyf/.0p1JG6oO1.R6XDZvosLHx1IRz7TNXX9YJPp1fwH.u', 'admin'),
 ('kigali_motors', 'sales@kigalimotors.rw', '$2y$10$9cA6337/CSHxLKl2srmJ6e5K6gmgyN3833cdzGVFlmm8uvmSiM6Ry', 'seller'),
